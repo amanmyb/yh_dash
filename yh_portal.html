@@ -1257,13 +1257,27 @@ async function onLoggedIn(user){
   if(profile.role === 'admin'){
     document.getElementById('approvalsTabBtn').style.display = 'inline-block';
   }
+  try {
   await loadHostels();
   await loadUploads();
   await refreshDashboard(false);
+} catch(e){
+  console.error(e);
+  alert('Part of the dashboard could not load: ' + e.message + '\nThe rest of the portal will still work.');
+} finally {
   startDashboardTimer();
   startSessionTimer(false);
-  hideAppLoading();
+  hideAppLoading();   // always runs, so the loading circle can never hang
 }
+
+  
+//   await loadHostels();
+//   await loadUploads();
+//   await refreshDashboard(false);
+//   startDashboardTimer();
+//   startSessionTimer(false);
+//   hideAppLoading();
+// }
 
 // ---------- SESSION TIMEOUT (60 min from actual login time, survives page refresh) ----------
 const SESSION_DURATION_MS = 60 * 60 * 1000;
