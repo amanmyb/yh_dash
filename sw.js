@@ -3,7 +3,7 @@
 // It never stores data from Supabase, Google Drive or any other site.
 // To force every phone to fetch a fresh copy after an update, change the version below.
 const CACHE = 'yh-portal-v1';
-const SHELL = ['./yh_portal.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const SHELL = ['./index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png']; //////////////////////////////////////
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}));
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => {
     // the page itself: always try the network first so updates show at once; use the saved copy only when offline
     e.respondWith(fetch(req).then(res => {
       const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res;
-    }).catch(() => caches.match(req).then(r => r || caches.match('./yh_portal.html'))));
+    }).catch(() => caches.match(req).then(r => r || caches.match('./index.html')))); ////////////////////////////////////////////////////////////////
     return;
   }
   // icons, logo and other files of this site: saved copy first, refreshed in the background
