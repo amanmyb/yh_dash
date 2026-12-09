@@ -6,3 +6,4 @@
 Install works only when the portal is opened over https:// (not from a file on your computer).
 Rename yh_portal.html, also change "start_url" in manifest.webmanifest and the file name in sw.js.
 After a big update, change CACHE = 'yh-portal-v1' in sw.js to 'yh-portal-v2' so every phone refreshes.
+A copy of delivery file of supbse locally
