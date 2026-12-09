@@ -2,7 +2,7 @@
   "name": "Youth Hostel Portal – MY Bharat",
   "short_name": "YH Portal",
   "description": "Youth Hostel Dashboard of MY Bharat, Department of Youth Affairs",
-  "start_url": "./yh_portal.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
