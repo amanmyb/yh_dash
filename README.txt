@@ -1,5 +1,3 @@
-YH Portal – files to upload (keep this folder structure, next to your existing yas_myb.png logo)
-
   yh_portal.html          
   manifest.webmanifest    app name, colours and icons for "Add to Home Screen" - chnage the app name, theme colour (e.g. if you pick colour option A/B/C later), or rename yh_portal.html
   sw.js                   phones install the portal; stores only the page and icons - a big update installed phones to force-refresh. Then change yh-portal-v1 to yh-portal-v2 inside it
